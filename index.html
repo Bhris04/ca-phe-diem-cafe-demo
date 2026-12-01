@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f0e6">
+  <meta name="description" content="An unofficial website concept for Cà Phê Diễm, featuring its new Sacramento café and mobile coffee cart.">
+  <title>Cà Phê Diễm | A Coffee Concept</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #21342b;
+      --ink-soft: #415149;
+      --paper: #f5f0e6;
+      --white: #fffdf8;
+      --matcha: #536d4a;
+      --leaf: #a9b88d;
+      --rose: #cf8c78;
+      --lavender: #b7a7cb;
+      --gold: #d7a44e;
+      --line: rgba(33,52,43,.16);
+      --shadow: 0 22px 60px rgba(47,58,44,.14);
+      --body: "Be Vietnam Pro", "Avenir Next", Avenir, sans-serif;
+      --display: "DM Serif Display", Georgia, serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.65; }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; }
+    button { font: inherit; }
+    .concept-ribbon { background: var(--ink); color: #f8f3e9; text-align: center; padding: 8px 16px; font-size: .75rem; letter-spacing: .07em; text-transform: uppercase; }
+    .concept-ribbon strong { color: #e8c98a; }
+    .header { position: sticky; top: 0; z-index: 20; background: rgba(245,240,230,.93); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+    .nav { width: min(1200px, calc(100% - 40px)); min-height: 76px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .wordmark { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; font-family: var(--display); font-size: 1.4rem; letter-spacing: -.02em; line-height: 1; }
+    .seal { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; color: var(--paper); background: var(--matcha); font: 700 .9rem var(--body); }
+    .nav-links { display: flex; align-items: center; gap: 26px; }
+    .nav-links a { text-decoration: none; color: var(--ink-soft); font-size: .88rem; font-weight: 600; }
+    .nav-links a:hover { color: var(--matcha); }
+    .nav-links .nav-pill { padding: 10px 17px; border-radius: 100px; color: white; background: var(--matcha); }
+    .hero { overflow: hidden; min-height: 650px; background: #e7e9d8; position: relative; }
+    .hero::before { content: ""; position: absolute; width: 48vw; height: 48vw; min-width: 430px; min-height: 430px; border-radius: 50%; border: 1px solid rgba(83,109,74,.18); right: -17vw; top: -18vw; box-shadow: 0 0 0 40px rgba(83,109,74,.035), 0 0 0 80px rgba(83,109,74,.03); }
+    .hero-inner { width: min(1200px, calc(100% - 40px)); min-height: 650px; margin: auto; display: grid; grid-template-columns: .93fr 1.07fr; align-items: center; gap: 34px; position: relative; z-index: 1; padding: 54px 0 70px; }
+    .kicker { display: flex; align-items: center; gap: 11px; color: var(--matcha); font-size: .77rem; letter-spacing: .15em; text-transform: uppercase; font-weight: 700; }
+    .kicker::before { content: ""; width: 34px; height: 1px; background: currentColor; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { margin: 21px 0 22px; max-width: 630px; font: 400 clamp(3.3rem,7vw,6.5rem)/.99 var(--display); letter-spacing: -.045em; }
+    h1 em { color: var(--matcha); font-weight: 400; }
+    .hero-copy { max-width: 510px; color: #4b5a4c; font-size: 1.05rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 27px; }
+    .button { min-height: 49px; padding: 11px 20px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid transparent; text-decoration: none; font-size: .9rem; font-weight: 700; transition: transform .18s ease, box-shadow .18s ease; }
+    .button:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(33,52,43,.13); }
+    .button-dark { background: var(--ink); color: white; }
+    .button-outline { color: var(--ink); border-color: rgba(33,52,43,.32); background: transparent; }
+    .hero-art { position: relative; min-height: 460px; }
+    .hero-photo { position: absolute; inset: 8px 28px 16px 20px; overflow: hidden; border-radius: 46% 46% 16px 16px / 35% 35% 16px 16px; box-shadow: var(--shadow); }
+    .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+    .photo-note { position: absolute; left: 34px; bottom: 32px; background: rgba(255,253,248,.93); padding: 8px 12px; border-radius: 7px; color: var(--ink-soft); font-size: .7rem; font-weight: 600; }
+    .round-stamp { position: absolute; width: 112px; height: 112px; display: grid; place-items: center; right: 0; top: 3px; border-radius: 50%; border: 1px solid var(--ink); background: var(--rose); color: #2d382e; text-align: center; font: 1rem/1.1 var(--display); transform: rotate(9deg); padding: 14px; }
+    .hero-caption { position: absolute; right: 2px; bottom: -14px; color: var(--ink-soft); font-size: .8rem; letter-spacing: .07em; text-transform: uppercase; writing-mode: vertical-rl; }
+    .intro-strip { border-bottom: 1px solid var(--line); background: var(--white); }
+    .strip-inner { width: min(1200px, calc(100% - 40px)); min-height: 88px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .strip-item { display: flex; align-items: center; gap: 12px; color: var(--ink-soft); font-size: .85rem; font-weight: 600; }
+    .strip-dot { width: 10px; height: 10px; background: var(--rose); border-radius: 50%; }
+    .strip-item:nth-child(2) .strip-dot { background: var(--matcha); }
+    .strip-item:nth-child(3) .strip-dot { background: var(--lavender); }
+    main { overflow: hidden; }
+    .section { width: min(1200px, calc(100% - 40px)); margin: auto; padding: 104px 0; scroll-margin-top: 86px; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 32px; margin-bottom: 39px; }
+    .section-head > div { max-width: 650px; }
+    .section-head .kicker { color: var(--rose); }
+    h2 { margin: 11px 0 14px; font: 400 clamp(2.6rem,5vw,4.5rem)/1.03 var(--display); letter-spacing: -.035em; }
+    .section-head p { max-width: 580px; margin: 0; color: var(--ink-soft); }
+    .small-note { max-width: 250px; color: #776f60; font-size: .77rem; text-align: right; }
+    .visit-grid { display: grid; grid-template-columns: 1.04fr .96fr; gap: 18px; }
+    .visit-card { min-height: 398px; border-radius: 21px; overflow: hidden; position: relative; padding: clamp(27px,4vw,45px); }
+    .visit-cafe { background: var(--matcha); color: white; }
+    .visit-cafe::after { content: "CÀ PHÊ"; position: absolute; right: -6px; bottom: -52px; color: rgba(255,255,255,.055); font: clamp(5rem,13vw,10rem)/1 var(--display); letter-spacing: -.08em; }
+    .visit-cart { background: #e9c9ba; color: var(--ink); }
+    .card-index { position: relative; z-index: 1; color: inherit; opacity: .75; font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+    .visit-card h3 { position: relative; z-index: 1; max-width: 460px; margin: 30px 0 14px; font: 400 clamp(2rem,4vw,3.3rem)/1.04 var(--display); }
+    .visit-card p { position: relative; z-index: 1; max-width: 440px; color: inherit; opacity: .88; }
+    .visit-address { font-weight: 700; line-height: 1.45; }
+    .visit-card .button { position: relative; z-index: 1; margin-top: 12px; }
+    .visit-cafe .button { background: var(--paper); color: var(--ink); }
+    .visit-cart .button { border-color: rgba(33,52,43,.38); background: transparent; color: var(--ink); }
+    .verify-inline { position: relative; z-index: 1; max-width: 430px; margin: 18px 0 0; font-size: .73rem; opacity: .85; }
+    .menu-section { background: var(--white); }
+    .menu-layout { width: min(1200px, calc(100% - 40px)); margin: auto; padding: 104px 0; display: grid; grid-template-columns: .8fr 1.2fr; gap: 65px; align-items: center; }
+    .menu-photo-wrap { position: relative; min-height: 490px; }
+    .menu-photo { position: absolute; inset: 0 35px 0 0; overflow: hidden; border-radius: 48% 48% 10px 10px; }
+    .menu-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .menu-photo-label { position: absolute; left: 16px; right: 50px; bottom: 16px; padding: 9px 12px; background: rgba(255,253,248,.92); border-radius: 8px; font-size: .7rem; color: var(--ink-soft); }
+    .menu-copy .kicker { color: var(--matcha); }
+    .menu-copy > p { color: var(--ink-soft); }
+    .filter-label { display: block; margin: 24px 0 10px; font-size: .78rem; font-weight: 700; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .filter-button { border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--ink); padding: 8px 13px; font-size: .78rem; cursor: pointer; }
+    .filter-button[aria-pressed="true"] { background: var(--ink); color: white; border-color: var(--ink); }
+    .menu-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .menu-item { min-height: 110px; padding: 17px; border-radius: 13px; background: #f2eee4; border: 1px solid rgba(33,52,43,.08); }
+    .menu-item[hidden] { display: none; }
+    .menu-item .menu-mark { display: block; margin-bottom: 6px; color: var(--rose); font-size: .74rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .menu-item strong { display: block; font: 1.12rem/1.2 var(--display); }
+    .menu-footnote { margin: 15px 0 0; color: #777165; font-size: .75rem; }
+    .story-section { background: #dfe6d4; }
+    .story-layout { width: min(1200px, calc(100% - 40px)); margin: auto; padding: 100px 0; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 65px; }
+    .story-copy h2 { max-width: 600px; }
+    .story-copy p { max-width: 560px; color: #4c594d; }
+    .story-quote { padding: 30px 0 0 24px; border-left: 2px solid var(--matcha); color: var(--ink); font: 1.45rem/1.35 var(--display); }
+    .story-note { font-size: .75rem; color: #596657; }
+    .community-card { position: relative; min-height: 410px; padding: 36px; border-radius: 24px; overflow: hidden; background: var(--lavender); color: #302c35; display: flex; flex-direction: column; justify-content: space-between; }
+    .community-card::before { content: ""; position: absolute; width: 330px; height: 330px; border: 1px solid rgba(48,44,53,.28); border-radius: 50%; right: -90px; top: -95px; box-shadow: 0 0 0 26px rgba(255,255,255,.11), 0 0 0 52px rgba(255,255,255,.1); }
+    .community-label { position: relative; z-index: 1; font-size: .76rem; text-transform: uppercase; letter-spacing: .12em; }
+    .community-title { position: relative; z-index: 1; max-width: 400px; margin: 70px 0 0; font: 400 clamp(2.4rem,4vw,3.6rem)/1.02 var(--display); }
+    .community-foot { position: relative; z-index: 1; max-width: 350px; margin: 20px 0 0; font-size: .86rem; }
+    .customization { display: grid; grid-template-columns: .8fr 1.2fr; gap: 40px; align-items: start; }
+    .customization .section-head { display: block; margin: 0; }
+    .customization .section-head p { margin-top: 16px; }
+    .custom-list { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+    .custom-option { padding: 21px; background: #ede4d5; border-radius: 15px; }
+    .custom-option b { display: block; margin-bottom: 7px; font: 1.2rem var(--display); }
+    .custom-option span { color: var(--ink-soft); font-size: .81rem; }
+    .event-banner { width: min(1200px, calc(100% - 40px)); margin: 0 auto 100px; padding: clamp(28px,5vw,54px); border-radius: 22px; background: var(--ink); color: white; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+    .event-banner .kicker { color: #e8c98a; }
+    .event-banner h2 { max-width: 650px; margin-bottom: 8px; font-size: clamp(2.2rem,4.4vw,3.5rem); }
+    .event-banner p { max-width: 600px; margin: 0; color: #d4d9ce; }
+    .event-banner .button { flex: 0 0 auto; background: #e8c98a; color: var(--ink); }
+    .footer { background: #e6dfd1; border-top: 1px solid var(--line); padding: 40px 20px 96px; }
+    .footer-inner { width: min(1200px,100%); margin: auto; display: flex; justify-content: space-between; gap: 28px; align-items: start; }
+    .footer .wordmark { font-size: 1.25rem; }
+    .footer-copy { max-width: 560px; margin: 13px 0 0; color: #5c6257; font-size: .75rem; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 15px; }
+    .footer-links a { color: var(--ink); font-size: .82rem; font-weight: 600; }
+    .mobile-bar { display: none; }
+    :focus-visible { outline: 3px solid #1368aa; outline-offset: 3px; }
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; padding-top: 58px; }
+      .hero-art { min-height: 420px; }
+      .hero-photo { inset: 0 28px 10px 0; }
+      .section-head { display: block; }
+      .small-note { max-width: none; margin-top: 14px; text-align: left; }
+      .menu-layout { grid-template-columns: .75fr 1.25fr; gap: 36px; }
+      .menu-photo-wrap { min-height: 420px; }
+      .story-layout { gap: 35px; }
+      .customization { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 650px) {
+      .concept-ribbon { font-size: .66rem; letter-spacing: .035em; }
+      .nav { width: calc(100% - 28px); min-height: 66px; }
+      .nav-links { gap: 12px; }
+      .nav-links a:not(.nav-pill) { display: none; }
+      .wordmark { font-size: 1.15rem; }
+      .hero { min-height: auto; }
+      .hero-inner { width: calc(100% - 32px); min-height: auto; gap: 22px; padding: 52px 0 48px; }
+      h1 { font-size: clamp(3.25rem,15vw,5rem); }
+      .hero-copy { font-size: .98rem; }
+      .hero-art { min-height: 340px; }
+      .hero-photo { inset: 0 22px 10px 0; border-radius: 44% 44% 14px 14px / 32% 32% 14px 14px; }
+      .round-stamp { width: 89px; height: 89px; font-size: .82rem; }
+      .hero-caption { right: -3px; }
+      .photo-note { left: 15px; bottom: 21px; font-size: .63rem; }
+      .strip-inner { width: calc(100% - 32px); display: grid; grid-template-columns: 1fr; align-items: start; gap: 7px; padding: 18px 0; }
+      .strip-item { font-size: .78rem; }
+      .section { width: calc(100% - 32px); padding: 72px 0; }
+      .section-head { margin-bottom: 25px; }
+      h2 { font-size: clamp(2.5rem,12vw,3.5rem); }
+      .visit-grid { grid-template-columns: 1fr; }
+      .visit-card { min-height: 370px; padding: 27px; }
+      .menu-layout { width: calc(100% - 32px); grid-template-columns: 1fr; gap: 38px; padding: 70px 0; }
+      .menu-photo-wrap { min-height: 370px; order: 2; }
+      .menu-copy { order: 1; }
+      .menu-photo { inset: 0 22px 0 0; }
+      .menu-photo-label { right: 37px; }
+      .menu-list { grid-template-columns: 1fr; }
+      .story-layout { width: calc(100% - 32px); grid-template-columns: 1fr; gap: 30px; padding: 72px 0; }
+      .community-card { min-height: 340px; }
+      .custom-list { grid-template-columns: 1fr; }
+      .event-banner { width: calc(100% - 32px); margin-bottom: 70px; flex-direction: column; align-items: start; }
+      .event-banner .button { width: 100%; }
+      .footer-inner { flex-direction: column; }
+      .mobile-bar { position: fixed; z-index: 30; bottom: 10px; left: 10px; right: 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 8px; border-radius: 18px; background: rgba(33,52,43,.97); box-shadow: 0 8px 25px rgba(0,0,0,.22); }
+      .mobile-bar .button { min-height: 45px; padding: 9px 12px; font-size: .82rem; }
+      .mobile-bar .button:first-child { background: var(--paper); color: var(--ink); }
+      .mobile-bar .button:last-child { background: var(--rose); color: var(--ink); }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <div class="concept-ribbon"><strong>Unofficial website concept</strong> · Sample design and details for owner review</div>
+  <header class="header" id="top">
+    <div class="nav">
+      <a class="wordmark" href="#top" aria-label="Cà Phê Diễm home"><span class="seal" aria-hidden="true">Cà</span><span>Cà Phê Diễm</span></a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#visit">Visit</a><a href="#menu">Menu</a><a href="#story">Our story</a><a href="#events">Events</a><a class="nav-pill" href="#visit">Find the café</a>
+      </nav>
+    </div>
+  </header>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-inner">
+      <div class="hero-copy-wrap">
+        <div class="kicker">Vietnamese coffee · Sacramento</div>
+        <h1 id="hero-title">A slower pour.<br><em>A warmer welcome.</em></h1>
+        <p class="hero-copy">A contemporary take on Vietnamese coffee, inspired by heritage, handcrafted creams, and the joy of sharing a cup.</p>
+        <div class="hero-actions"><a class="button button-dark" href="#visit">Plan your visit</a><a class="button button-outline" href="https://www.caphediem.coffee/bookcaphediem" target="_blank" rel="noopener">Book the coffee cart</a></div>
+      </div>
+      <div class="hero-art">
+        <div class="hero-photo"><img src="hero.webp" alt="Concept image of iced Vietnamese coffee and a phin filter in warm window light"><span class="photo-note">Concept image · not an actual café photo</span></div>
+        <div class="round-stamp" aria-hidden="true">made<br>with<br>care</div>
+        <div class="hero-caption">Coffee is our love language</div>
+      </div>
+    </div>
+  </section>
+  <div class="intro-strip" aria-label="Café offerings">
+    <div class="strip-inner"><div class="strip-item"><span class="strip-dot"></span> Vietnamese coffee</div><div class="strip-item"><span class="strip-dot"></span> Premium matcha</div><div class="strip-item"><span class="strip-dot"></span> Handcrafted creams</div></div>
+  </div>
+  <main>
+    <section class="section" id="visit">
+      <div class="section-head"><div><div class="kicker">Two ways to share a cup</div><h2>Come by, or bring the cart to you.</h2><p>Now that Cà Phê Diễm has a café as well as its mobile cart, visitors can choose the experience that fits their day.</p></div><div class="small-note">Store address and opening hours shown in public coverage should be confirmed with the team before publication.</div></div>
+      <div class="visit-grid">
+        <article class="visit-card visit-cafe">
+          <div class="card-index">01 · The café</div>
+          <h3>Meet us in Midtown Sacramento.</h3>
+          <p class="visit-address">1102 Q Street, Suite 110<br>Sacramento, CA 95811</p>
+          <p>A cozy place to stop for Vietnamese coffee, matcha, and a moment to slow down.</p>
+          <a class="button" href="https://www.google.com/maps/dir/?api=1&amp;destination=1102%20Q%20St%20Suite%20110%2C%20Sacramento%2C%20CA%2095811" target="_blank" rel="noopener">Get directions</a>
+          <p class="verify-inline">Suggested address from recent public reporting. Confirm the café’s current location and hours before using this concept.</p>
+        </article>
+        <article class="visit-card visit-cart">
+          <div class="card-index">02 · The mobile cart</div>
+          <h3>Make your gathering a little more special.</h3>
+          <p>Bring the coffee cart to a celebration, team gathering, or other event. Ask the team about availability and a custom menu.</p>
+          <a class="button" href="https://www.caphediem.coffee/bookcaphediem" target="_blank" rel="noopener">Explore event bookings</a>
+          <p class="verify-inline">Booking details and service areas are controlled by the business and should be kept current.</p>
+        </article>
+      </div>
+    </section>
+    <section class="menu-section" id="menu">
+      <div class="menu-layout">
+        <div class="menu-photo-wrap"><div class="menu-photo"><img src="drinks.webp" alt="Concept image of Vietnamese iced coffee, matcha, and a phin filter"><div class="menu-photo-label">Concept image · items shown are illustrative, not the café’s actual menu</div></div></div>
+        <div class="menu-copy">
+          <div class="kicker">A little something for everyone</div>
+          <h2>Find your kind of cup.</h2>
+          <p>The public menu description highlights Vietnamese coffee, premium matcha, and handcrafted creams. A simple filter can help guests explore choices that fit their preferences.</p>
+          <span class="filter-label">Explore by preference</span>
+          <div class="filters" role="group" aria-label="Filter sample menu categories">
+            <button class="filter-button" type="button" data-filter="all" aria-pressed="true">Everything</button>
+            <button class="filter-button" type="button" data-filter="coffee" aria-pressed="false">Coffee</button>
+            <button class="filter-button" type="button" data-filter="matcha" aria-pressed="false">Matcha</button>
+            <button class="filter-button" type="button" data-filter="options" aria-pressed="false">More options</button>
+          </div>
+          <div class="menu-list" id="menu-list">
+            <div class="menu-item" data-category="coffee"><span class="menu-mark">Slow & rich</span><strong>Vietnamese coffee</strong></div>
+            <div class="menu-item" data-category="matcha"><span class="menu-mark">Bright & mellow</span><strong>Premium matcha</strong></div>
+            <div class="menu-item" data-category="coffee"><span class="menu-mark">Made by hand</span><strong>Handcrafted cream drinks</strong></div>
+            <div class="menu-item" data-category="options"><span class="menu-mark">Ask the team</span><strong>Vegan, non-dairy & caffeine-free choices</strong></div>
+          </div>
+          <p class="menu-footnote">This is a concept menu preview, not an order menu. Confirm current drinks, ingredients, allergen details, and prices with Cà Phê Diễm.</p>
+        </div>
+      </div>
+    </section>
+    <section class="story-section" id="story">
+      <div class="story-layout">
+        <div class="story-copy"><div class="kicker">A cup with a story</div><h2>Rooted in Vietnamese coffee. Made for sharing.</h2><p>Cà Phê Diễm describes its drinks as inspired by Vietnamese heritage and the owners’ identity as second-generation Vietnamese Americans. The website can give that story room to breathe, then help guests find their next step.</p><div class="story-quote">“Coffee is our love language.”</div><p class="story-note">Concept copy inspired by the business’s own public description; the team should approve final wording.</p></div>
+        <div class="community-card"><div class="community-label">A welcoming pause in your day</div><div><h3 class="community-title">Come for the coffee.<br>Stay for the moment.</h3><p class="community-foot">A visual concept for the café experience. Replace with approved photos, stories, and details from the team.</p></div></div>
+      </div>
+    </section>
+    <section class="section customization" aria-labelledby="options-title">
+      <div class="section-head"><div><div class="kicker">Choose what works for you</div><h2 id="options-title">Make the menu easier to navigate.</h2><p>Give guests a quick way to see the options they may want to ask about.</p></div></div>
+      <div class="custom-list"><div class="custom-option"><b>Non-dairy</b><span>Find drinks that can be made without dairy, after checking ingredients.</span></div><div class="custom-option"><b>Vegan</b><span>See plant-based options confirmed by the café team.</span></div><div class="custom-option"><b>Caffeine-free</b><span>Explore caffeine-free choices and ask about ingredients.</span></div></div>
+    </section>
+    <section class="event-banner" id="events"><div><div class="kicker">Bring the cart along</div><h2>Make your event feel like a gathering.</h2><p>For private celebrations, office gatherings, and more, the mobile cart offers a separate booking path from a café visit.</p></div><a class="button" href="https://www.caphediem.coffee/bookcaphediem" target="_blank" rel="noopener">Book the cart</a></section>
+  </main>
+  <footer class="footer"><div class="footer-inner"><div><a class="wordmark" href="#top"><span class="seal" aria-hidden="true">Cà</span><span>Cà Phê Diễm</span></a><p class="footer-copy">Unofficial concept for owner review. The generated images are illustrative and are not photos of the actual café or menu. Address, hours, menu, ingredients, and all proposed copy should be confirmed with the business.</p></div><div class="footer-links"><a href="https://www.caphediem.coffee/" target="_blank" rel="noopener">Official website</a><a href="https://www.instagram.com/caphe.diem/" target="_blank" rel="noopener">Instagram</a><a href="mailto:hello@caphediem.coffee">Email the café</a><a href="#top">Back to top</a></div></div></footer>
+  <div class="mobile-bar" aria-label="Quick actions"><a class="button" href="#visit">Find the café</a><a class="button" href="https://www.google.com/maps/dir/?api=1&amp;destination=1102%20Q%20St%20Suite%20110%2C%20Sacramento%2C%20CA%2095811" target="_blank" rel="noopener">Directions</a></div>
+  <script>
+    const filterButtons = document.querySelectorAll(".filter-button");
+    const menuItems = document.querySelectorAll(".menu-item");
+    filterButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const selected = button.dataset.filter;
+        filterButtons.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+        menuItems.forEach((card) => {
+          card.hidden = selected !== "all" && card.dataset.category !== selected;
+        });
+      });
+    });
+  </script>
+</body>
+</html>
